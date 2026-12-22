@@ -5,8 +5,8 @@ using TMPro;
 public class InventoryUI : MonoBehaviour
 {
     public Inventory inventory;
-    public Transform slotParent;   // Panel with Grid Layout Group
-    public GameObject slotPrefab;
+    public Image[] slotIcons;          // your existing slot icon images
+    public TextMeshProUGUI[] slotCounts; // your existing count texts (optional)
 
     void OnEnable()
     {
@@ -18,14 +18,21 @@ public class InventoryUI : MonoBehaviour
 
     void Refresh()
     {
-        foreach (Transform child in slotParent) Destroy(child.gameObject);
-
-        foreach (var slot in inventory.slots)
+        for (int i = 0; i < slotIcons.Length; i++)
         {
-            var go = Instantiate(slotPrefab, slotParent);
-            go.transform.Find("Icon").GetComponent<Image>().sprite = slot.item.icon;
-            var count = go.transform.Find("Count").GetComponent<TextMeshProUGUI>();
-            count.text = slot.amount > 1 ? slot.amount.ToString() : "";
+            if (i < inventory.slots.Count)
+            {
+                var slot = inventory.slots[i];
+                slotIcons[i].sprite = slot.item.icon;
+                slotIcons[i].enabled = true;
+                if (i < slotCounts.Length)
+                    slotCounts[i].text = slot.amount > 1 ? slot.amount.ToString() : "";
+            }
+            else
+            {
+                slotIcons[i].enabled = false;
+                if (i < slotCounts.Length) slotCounts[i].text = "";
+            }
         }
     }
 }
