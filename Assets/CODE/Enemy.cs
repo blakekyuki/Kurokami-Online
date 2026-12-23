@@ -45,10 +45,16 @@ public class Enemy : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         if (rend != null) rend.material.color = originalColor;
     }
-
     void Die()
     {
         dead = true;
+
+        if (pickupPrefab == null)
+        {
+            Debug.LogError("Enemy has no Pickup Prefab assigned.", this);
+            Destroy(gameObject);
+            return;
+        }
 
         foreach (var loot in lootTable)
         {
@@ -56,12 +62,15 @@ public class Enemy : MonoBehaviour
             if (UnityEngine.Random.value > loot.dropChance) continue;
 
             int amount = UnityEngine.Random.Range(loot.minAmount, loot.maxAmount + 1);
-            Vector3 offset = new Vector3(UnityEngine.Random.Range(-0.5f, 0.5f), 0.5f, UnityEngine.Random.Range(-0.5f, 0.5f));
+            Vector3 offset = new Vector3(UnityEngine.Random.Range(-0.8f, 0.8f), 0.5f, UnityEngine.Random.Range(-0.8f, 0.8f));
 
             var go = Instantiate(pickupPrefab, transform.position + offset, Quaternion.identity);
-            go.GetComponent<ItemPickup>().Setup(loot.item, amount);
+            var pickup = go.GetComponent<ItemPickup>();
+            if (pickup != null) pickup.Setup(loot.item, amount);
+            else Debug.LogError("Pickup Prefab is missing the ItemPickup script.", go);
         }
 
         Destroy(gameObject);
     }
+
 }

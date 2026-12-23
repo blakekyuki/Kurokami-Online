@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float speed = 5f;
+    public float turnSpeed = 12f;
 
     [Header("Combat")]
     public float attackRange = 2f;
@@ -11,6 +12,12 @@ public class PlayerController : MonoBehaviour
     public KeyCode attackKey = KeyCode.Space;
 
     float nextAttackTime;
+    Transform cam;
+
+    void Start()
+    {
+        if (Camera.main != null) cam = Camera.main.transform;
+    }
 
     void Update()
     {
@@ -25,23 +32,27 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
-        Vector3 dir = new Vector3(x, 0, z);
-        transform.Translate(dir * speed * Time.deltaTime, Space.Self);
+        float x = Input.GetAxisRaw("Horizontal");
+        float z = Input.GetAxisRaw("Vertical");
+        Vector3 input = new Vector3(x, 0, z).normalized;
+        if (input == Vector3.zero) return;
+
+        Vector3 fwd = cam != null ? cam.forward : Vector3.forward;
+        Vector3 right = cam != null ? cam.right : Vector3.right;
+        fwd.y = 0; right.y = 0;
+        fwd.Normalize(); right.Normalize();
+
+        Vector3 dir = fwd * input.z + right * input.x;
+        transform.position += dir * speed * Time.deltaTime;
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), turnSpeed * Time.deltaTime);
     }
 
     void Attack()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, attackRange);
-        foreach (var hit in hits)
+        foreach (var hit in Physics.OverlapSphere(transform.position, attackRange))
         {
-            var enemy = hit.GetComponent<Enemy>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(damage);
-                Debug.Log("Hit " + enemy.name + " for " + damage);
-            }
+            var enemy = hit.GetComponentInParent<Enemy>();
+            if (enemy != null) enemy.TakeDamage(damage);
         }
     }
 

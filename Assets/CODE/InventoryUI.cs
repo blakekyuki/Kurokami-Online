@@ -5,34 +5,38 @@ using TMPro;
 public class InventoryUI : MonoBehaviour
 {
     public Inventory inventory;
-    public Image[] slotIcons;          // your existing slot icon images
-    public TextMeshProUGUI[] slotCounts; // your existing count texts (optional)
+    public Transform slotParent;
+    public GameObject slotPrefab;
 
     void OnEnable()
     {
+        if (inventory == null) return;
         inventory.OnInventoryChanged += Refresh;
         Refresh();
     }
 
-    void OnDisable() => inventory.OnInventoryChanged -= Refresh;
+    void OnDisable()
+    {
+        if (inventory != null) inventory.OnInventoryChanged -= Refresh;
+    }
 
     void Refresh()
     {
-        for (int i = 0; i < slotIcons.Length; i++)
+        foreach (Transform child in slotParent)
         {
-            if (i < inventory.slots.Count)
-            {
-                var slot = inventory.slots[i];
-                slotIcons[i].sprite = slot.item.icon;
-                slotIcons[i].enabled = true;
-                if (i < slotCounts.Length)
-                    slotCounts[i].text = slot.amount > 1 ? slot.amount.ToString() : "";
-            }
-            else
-            {
-                slotIcons[i].enabled = false;
-                if (i < slotCounts.Length) slotCounts[i].text = "";
-            }
+            if (child.gameObject != slotPrefab)
+                Destroy(child.gameObject);
+        }
+
+        foreach (var slot in inventory.slots)
+        {
+            var go = Instantiate(slotPrefab, slotParent);
+            var icon = go.transform.Find("icon")?.GetComponent<Image>();
+            var count = go.transform.Find("icon/Count")?.GetComponent<TextMeshProUGUI>();
+
+            if (icon != null) icon.sprite = slot.item.icon;
+            if (count != null) count.text = slot.amount > 1 ? slot.amount.ToString() : "";
+            if (slotPrefab == null || slotParent == null) return;
         }
     }
 }
