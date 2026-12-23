@@ -5,27 +5,46 @@ using TMPro;
 public class InventoryUI : MonoBehaviour
 {
     public Inventory inventory;
-    public Transform slotParent;   // Panel with Grid Layout Group
+    public Transform slotParent;
     public GameObject slotPrefab;
 
     void OnEnable()
     {
+        if (inventory == null) return;
         inventory.OnInventoryChanged += Refresh;
         Refresh();
     }
 
-    void OnDisable() => inventory.OnInventoryChanged -= Refresh;
+    void OnDisable()
+    {
+        if (inventory != null) inventory.OnInventoryChanged -= Refresh;
+    }
 
     void Refresh()
     {
-        foreach (Transform child in slotParent) Destroy(child.gameObject);
+        if (slotPrefab == null || slotParent == null || inventory == null) return;
+
+        foreach (Transform child in slotParent)
+        {
+            if (child.gameObject != slotPrefab)
+                Destroy(child.gameObject);
+        }
 
         foreach (var slot in inventory.slots)
         {
             var go = Instantiate(slotPrefab, slotParent);
-            go.transform.Find("Icon").GetComponent<Image>().sprite = slot.item.icon;
-            var count = go.transform.Find("Count").GetComponent<TextMeshProUGUI>();
-            count.text = slot.amount > 1 ? slot.amount.ToString() : "";
+            go.SetActive(true);
+
+            var iconTf = go.transform.Find("icon");
+            var icon = iconTf != null ? iconTf.GetComponent<Image>() : go.GetComponentInChildren<Image>(true);
+            var count = go.GetComponentInChildren<TMP_Text>(true);
+
+            if (icon != null) icon.sprite = slot.item.icon;
+            if (count != null)
+            {
+                count.gameObject.SetActive(true);
+                count.text = slot.amount.ToString();
+            }
         }
     }
 }
