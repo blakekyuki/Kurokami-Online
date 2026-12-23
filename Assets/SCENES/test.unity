@@ -248,12 +248,8 @@ MonoBehaviour:
   lootTable:
   - item: {fileID: 11400000, guid: 56b3334b727630c43a59bb1f752b7020, type: 2}
     minAmount: 1
-    maxAmount: 5
+    maxAmount: 2
     dropChance: 1
-  - item: {fileID: 11400000, guid: 56b3334b727630c43a59bb1f752b7020, type: 2}
-    minAmount: 1
-    maxAmount: 1
-    dropChance: 0.5
   pickupPrefab: {fileID: 1738906929747661885, guid: f699cd15d6a2a134b8f28db4da22e1b0, type: 3}
 --- !u!1 &515169011
 GameObject:
@@ -704,12 +700,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c4d32b87fa840a4d8527a58fd7193d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  maxSlots: 20
+  maxSlots: 6
   slots:
   - item: {fileID: 11400000, guid: 56b3334b727630c43a59bb1f752b7020, type: 2}
-    amount: 33
-  - item: {fileID: 11400000, guid: 56b3334b727630c43a59bb1f752b7020, type: 2}
-    amount: 33
+    amount: 0
 --- !u!54 &1872266673
 Rigidbody:
   m_ObjectHideFlags: 0

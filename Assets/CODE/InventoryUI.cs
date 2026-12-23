@@ -22,6 +22,8 @@ public class InventoryUI : MonoBehaviour
 
     void Refresh()
     {
+        if (slotPrefab == null || slotParent == null || inventory == null) return;
+
         foreach (Transform child in slotParent)
         {
             if (child.gameObject != slotPrefab)
@@ -31,12 +33,18 @@ public class InventoryUI : MonoBehaviour
         foreach (var slot in inventory.slots)
         {
             var go = Instantiate(slotPrefab, slotParent);
-            var icon = go.transform.Find("icon")?.GetComponent<Image>();
-            var count = go.transform.Find("icon/Count")?.GetComponent<TextMeshProUGUI>();
+            go.SetActive(true);
+
+            var iconTf = go.transform.Find("icon");
+            var icon = iconTf != null ? iconTf.GetComponent<Image>() : go.GetComponentInChildren<Image>(true);
+            var count = go.GetComponentInChildren<TMP_Text>(true);
 
             if (icon != null) icon.sprite = slot.item.icon;
-            if (count != null) count.text = slot.amount > 1 ? slot.amount.ToString() : "";
-            if (slotPrefab == null || slotParent == null) return;
+            if (count != null)
+            {
+                count.gameObject.SetActive(true);
+                count.text = slot.amount.ToString();
+            }
         }
     }
 }
