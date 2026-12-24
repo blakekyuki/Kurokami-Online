@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 432c02f3441a4344391b570f5683631b, type: 3}
-  m_Name: Item
+  m_Name: item
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  ItemName: Gold coin
+  itemName: 
   icon: {fileID: 807952496, guid: 8b1642b2077856c4a8be1cd5cf8b3060, type: 3}
   stackable: 1
   maxStack: 99
