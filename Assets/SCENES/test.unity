@@ -368,7 +368,7 @@ GameObject:
   - component: {fileID: 1015573552}
   - component: {fileID: 1015573555}
   m_Layer: 5
-  m_Name: inventory_panel
+  m_Name: InventoryBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -390,8 +390,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 439}
-  m_SizeDelta: {x: 520, y: 160}
+  m_AnchoredPosition: {x: 0, y: 97}
+  m_SizeDelta: {x: 800, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1015573552
 MonoBehaviour:
@@ -410,7 +410,7 @@ MonoBehaviour:
     m_Right: 12
     m_Top: 12
     m_Bottom: 12
-  m_ChildAlignment: 0
+  m_ChildAlignment: 3
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 64, y: 64}
@@ -466,7 +466,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
   inventory: {fileID: 1872266672}
   slotParent: {fileID: 1015573551}
-  slotPrefab: {fileID: 5768315877747061847, guid: 7c1588cedba50b4448d638d538330466, type: 3}
+  slotPrefab: {fileID: 4931399998005475638, guid: 4ac1c78c5dacdb749b94f6ac2905aeba, type: 3}
 --- !u!1 &1109399436
 GameObject:
   m_ObjectHideFlags: 0
