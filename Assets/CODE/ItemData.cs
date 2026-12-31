@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewItem", menuName = "Inventory/Item")]
+[CreateAssetMenu(menuName = "Inventory/Item")]
 public class ItemData : ScriptableObject
 {
     public string itemName;
@@ -8,3 +8,4 @@ public class ItemData : ScriptableObject
     public bool stackable = true;
     public int maxStack = 99;
 }
+
