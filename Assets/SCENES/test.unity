@@ -2453,6 +2453,7 @@ GameObject:
   - component: {fileID: 1872266671}
   - component: {fileID: 1872266678}
   - component: {fileID: 1872266679}
+  - component: {fileID: 1872266680}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2651,6 +2652,21 @@ MonoBehaviour:
   playerBlock: {fileID: 1872266678}
   healthBar: {fileID: 587985373}
   healthText: {fileID: 566491709}
+--- !u!114 &1872266680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872266670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afd08b2d52ed2464791a760e74af1172, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthTester
+  playerHealth: {fileID: 1872266679}
+  testDamage: 20
+  testHealing: 10
 --- !u!1 &1879348068
 GameObject:
   m_ObjectHideFlags: 0
@@ -3169,8 +3185,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 2100531022}
   - {fileID: 1469455418}
-  - {fileID: 1872266677}
   - {fileID: 1879348071}
   - {fileID: 364052795}
+  - {fileID: 1872266677}
   - {fileID: 1109399439}
   - {fileID: 515169015}
