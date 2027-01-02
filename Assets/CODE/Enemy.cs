@@ -22,6 +22,8 @@ public class Enemy : MonoBehaviour
     Renderer rend;
     Color originalColor;
 
+    public int CurrentHealth => Mathf.Max(0, health);
+
     void Awake()
     {
         health = maxHealth;
